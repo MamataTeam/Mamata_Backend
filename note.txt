@@ -1,0 +1,11 @@
+// NOTE for frontend developer:
+// 1. Upload user profile photo directly to Firebase Storage using Firebase Flutter SDK.
+// 2. After successful upload, get the public download URL of the photo.
+// 3. Send this photo URL as part of the registration data to the backend API (FastAPI).
+//    - Example registration payload includes: full_name, phone_number, address, last_period_date, password, photo_url
+// 4. Backend will store the photo_url string in the database, no need to send actual image file to backend.
+//
+// WHY this approach?
+// Uploading photos via backend (server-side) Firebase Admin SDK requires enabling paid billing plan.
+// To avoid paying, uploading photos directly from the frontend Firebase SDK (which works on the free Spark plan) is recommended.
+// This way, the backend only needs to handle the photo URL, not the file upload itself.
