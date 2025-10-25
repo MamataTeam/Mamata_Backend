@@ -1,9 +1,12 @@
 from fastapi import FastAPI ,Depends
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from .database import engine, Base, get_db, SessionLocal
 from . import models
 from .routers import user
-from fastapi.middleware.cors import CORSMiddleware
+import json
+import os
+
 
 #Create tables if they dont exist
 Base.metadata.create_all(bind=engine)
@@ -37,3 +40,4 @@ def root():
 def get_users(db:Session=Depends(get_db)):
   users = db.query(models.User).all()
   return users
+
